@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080914">
+  <title>PrismType — Animated ASCII Portrait Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✳</span><span>prism<span class="brand-light">type</span></span></a>
+    <div class="top-meta"><span class="live-dot"></span> CREATIVE CODE STUDIO <span class="top-divider">/</span> V 1.0</div>
+    <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">PORTFOLIO PROJECT ↗</a>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span>01</span> IMAGE → CHARACTER → MOTION</div>
+      <h1>Make your photo<br><span class="gradient-text">speak in symbols.</span></h1>
+      <p class="intro-copy">Turn a portrait into a living field of colourful characters. Upload an image, tune the look, then save your creation.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="stage-card">
+        <div class="stage-head">
+          <div><span class="eyebrow">LIVE CANVAS</span><div class="stage-title">Portrait renderer <span class="status-pill"><i></i> READY</span></div></div>
+          <div class="stage-actions">
+            <button class="icon-btn" id="resetBtn" title="Reset settings">↺ <span>RESET</span></button>
+            <button class="icon-btn" id="fullscreenBtn" title="Toggle fullscreen">⛶</button>
+          </div>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="artCanvas" width="1200" height="720" aria-label="Animated ASCII portrait preview"></canvas>
+          <div class="empty-state" id="emptyState">
+            <div class="upload-symbol">✳</div>
+            <strong>Your canvas is waiting</strong>
+            <span>Upload a portrait to start creating</span>
+            <label class="primary-btn" for="imageInput">Choose an image <span>↗</span></label>
+          </div>
+          <div class="canvas-corner corner-tl"></div><div class="canvas-corner corner-br"></div>
+        </div>
+        <div class="stage-foot">
+          <span><b class="live-dot"></b> REAL-TIME RENDER</span>
+          <span id="canvasInfo">1200 × 720 PX</span>
+          <span id="fpsLabel">ANIMATION ON</span>
+        </div>
+      </div>
+
+      <aside class="control-panel">
+        <div class="panel-heading"><span class="eyebrow">CREATIVE CONTROLS</span><span class="panel-number">02 / 04</span></div>
+        <div class="control-section">
+          <div class="section-title">01 <span>Source image</span></div>
+          <label class="upload-drop" for="imageInput" id="dropZone">
+            <span class="upload-icon">＋</span><span><b>Upload a portrait</b><small>JPG, PNG or WEBP · stays on your device</small></span><span class="upload-arrow">↗</span>
+          </label>
+          <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <div class="file-name" id="fileName">No image selected</div>
+        </div>
+        <div class="control-section">
+          <div class="section-title">02 <span>Colour palette</span></div>
+          <div class="palette-grid">
+            <button class="palette active" data-palette="original"><span class="swatches original"></span><b>Original</b></button>
+            <button class="palette" data-palette="prism"><span class="swatches prism"></span><b>Prism</b></button>
+            <button class="palette" data-palette="neon"><span class="swatches neon"></span><b>Neon</b></button>
+            <button class="palette" data-palette="sunset"><span class="swatches sunset"></span><b>Sunset</b></button>
+            <button class="palette" data-palette="ocean"><span class="swatches ocean"></span><b>Ocean</b></button>
+            <button class="palette" data-palette="mono"><span class="swatches mono"></span><b>Mono</b></button>
+            <button class="palette" data-palette="aurora"><span class="swatches aurora"></span><b>Aurora</b></button>
+            <button class="palette" data-palette="candy"><span class="swatches candy"></span><b>Candy</b></button>
+            <button class="palette" data-palette="cyberpunk"><span class="swatches cyberpunk"></span><b>Cyber</b></button>
+            <button class="palette" data-palette="forest"><span class="swatches forest"></span><b>Forest</b></button>
+            <button class="palette" data-palette="lavender"><span class="swatches lavender"></span><b>Lavender</b></button>
+            <button class="palette" data-palette="fire"><span class="swatches fire"></span><b>Fire</b></button>
+            <button class="palette" data-palette="arctic"><span class="swatches arctic"></span><b>Arctic</b></button>
+            <button class="palette" data-palette="galaxy"><span class="swatches galaxy"></span><b>Galaxy</b></button>
+            <button class="palette" data-palette="tropical"><span class="swatches tropical"></span><b>Tropical</b></button>
+            <button class="palette" data-palette="gold"><span class="swatches gold"></span><b>Gold</b></button>
+          </div>
+        </div>
+        <div class="control-section">
+          <div class="section-title">03 <span>Character density <output id="densityValue">10 px</output></span></div>
+          <input class="range" id="density" type="range" min="5" max="19" value="10">
+          <div class="range-labels"><span>DETAILED</span><span>BOLD</span></div>
+        </div>
+        <div class="control-section">
+          <div class="section-title">04 <span>Image contrast <output id="contrastValue">1.2×</output></span></div>
+          <input class="range" id="contrast" type="range" min="0.5" max="2.2" step="0.1" value="1.2">
+          <div class="range-labels"><span>SOFT</span><span>HIGH</span></div>
+        </div>
+        <div class="control-section toggles">
+          <div class="toggle-row"><span><b>Motion effects</b><small>Subtle flowing character movement</small></span><label class="switch"><input id="motionToggle" type="checkbox" checked><span></span></label></div>
+          <div class="toggle-row"><span><b>Cursor interaction</b><small>Characters react around your pointer</small></span><label class="switch"><input id="cursorToggle" type="checkbox" checked><span></span></label></div>
+          <div class="toggle-row"><span><b>Glow effect</b><small>Add a soft luminous finish</small></span><label class="switch"><input id="glowToggle" type="checkbox" checked><span></span></label></div>
+        </div>
+        <div class="export-actions">
+          <button class="primary-btn full" id="downloadBtn" disabled>Download PNG <span>↓</span></button>
+          <button class="secondary-btn full" id="recordBtn" disabled><span class="record-dot"></span> Record 6-second video</button>
+          <small class="privacy-note">✦ Your image is processed locally in this browser.</small>
+        </div>
+      </aside>
+    </section>
+
+    <section class="how-it-works">
+      <div class="eyebrow"><span>03</span> UNDER THE HOOD</div>
+      <div class="steps">
+        <div><b>01 / SAMPLE</b><strong>Read the pixels</strong><p>Canvas samples the image and measures brightness at each grid point.</p></div>
+        <div><b>02 / TRANSLATE</b><strong>Map to glyphs</strong><p>Light and dark areas become different text characters and colours.</p></div>
+        <div><b>03 / ANIMATE</b><strong>Bring it alive</strong><p>A render loop adds gentle motion and pointer-based interaction.</p></div>
+      </div>
+    </section>
+    <footer><span>PRISMTYPE © 2026</span><span>BUILT WITH HTML · CSS · JAVASCRIPT CANVAS</span><span>MADE TO EXPERIMENT ✳</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
